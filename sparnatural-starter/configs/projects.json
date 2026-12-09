@@ -1,0 +1,17 @@
+[
+  {
+    "name": "dbpedia",
+    "src": "configs/sparnatural-config.ttl",
+    "endpoint": "https://dbpedia.org/sparql"
+  },
+  {
+    "name": "Référentiel médicaments (Local)",
+    "src": "https://sparna-git.github.io/referentiel-medicaments/configs/sparnatural-config.ttl",
+    "endpoint": "https://sparna-git.github.io/referentiel-medicaments/configs/terminologie-ref_interop_med.rete"
+  },
+  {
+    "name": "Référentiel médicaments (endpoint)",
+    "src": "https://sparna-git.github.io/referentiel-medicaments/configs/sparnatural-config.ttl",
+    "endpoint": "https://smt.esante.gouv.fr/api/sparql"
+  }
+]

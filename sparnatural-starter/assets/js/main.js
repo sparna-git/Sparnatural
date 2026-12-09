@@ -113,7 +113,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // --- Submit ---
   sparnatural.addEventListener("submit", () => {
     sparnatural.disablePlayBtn();
-    yasqe.query();
+    // follows the current endpoint attribute (or .rete file), yasqe keeps the first one
+    sparnatural.executeSparql(
+      yasqe.getValue(),
+      (data) => {
+        yasr.setResponse(data);
+        sparnatural.enablePlayBtn();
+      },
+      (error) => {
+        console.error("Error executing SPARQL", error);
+        sparnatural.enablePlayBtn();
+      },
+    );
     if (lastQueryJson) {
       historyComponent?.saveQuery(lastQueryJson);
     }

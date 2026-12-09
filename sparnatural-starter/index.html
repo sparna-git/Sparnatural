@@ -108,8 +108,45 @@
     </nav>
     <!-- ================= MAIN ================= -->
     <main>
+      <!-- ================= PROJECT ================= -->
+      <!-- list of projects in configs/projects.json -->
+      <section class="container mt-3">
+        <div class="row align-items-center">
+          <label
+            class="col-auto col-form-label fw-bold"
+            for="project-select"
+            data-i18n="config.project"
+            >Projet</label
+          >
+          <div class="col-md-4">
+            <select
+              class="form-select"
+              id="project-select"
+              autocomplete="off"
+            ></select>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= SPARNATURAL ================= -->
       <section class="container mt-3">
+        <div class="row" style="padding-bottom: 10px">
+          <div class="col-md-6">
+            <div class="form-check form-switch">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                role="switch"
+                id="faceted-browsing-switch"
+                checked
+              />
+              <label class="form-check-label" for="faceted-browsing-switch">
+                Faceted browsing
+              </label>
+            </div>
+          </div>
+        </div>
+
         <spar-natural
           src="configs/sparnatural-config-garance-1.ttl"
           endpoint="https://sparql.archives-nationales.culture.gouv.fr/garance/sparql"
@@ -438,6 +475,7 @@
             "shareModal.instructions":
               "To share this query, send the following link:",
             "shareModal.title": "Share Query",
+            "config.project": "Project",
           },
           fr: {
             "history.title": " Historique",
@@ -449,6 +487,7 @@
             "shareModal.instructions":
               "Pour partager cette requête, envoyez le lien suivant :",
             "shareModal.title": "Partage de requête",
+            "config.project": "Projet",
           },
         })
         .done(function () {
@@ -481,5 +520,21 @@
 
     <!-- Custom JS -->
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/project-select.js"></script>
+    <script>
+      const facetedBrowsingSwitch = document.getElementById(
+        "faceted-browsing-switch",
+      );
+      const sparnaturalElement = document.querySelector("spar-natural");
+
+      facetedBrowsingSwitch.checked =
+        sparnaturalElement.getAttribute("facetedBrowsing") === "true";
+      facetedBrowsingSwitch.addEventListener("change", () => {
+        sparnaturalElement.setAttribute(
+          "facetedBrowsing",
+          String(facetedBrowsingSwitch.checked),
+        );
+      });
+    </script>
   </body>
 </html>
