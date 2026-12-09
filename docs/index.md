@@ -53,6 +53,7 @@ Sparnatural is configured by a configuration file expressed in SHACL. The config
 - [Query JSON format](Query-JSON-format.md) - Documentation on the JSON structure used by Sparnatural to output and reload queries
 - [Using a SPARQL proxy](SPARQL-proxy.md) - if your SPARQL endpoint is not CORS-enabled, or uses http while your query page uses https
 - [Querying a password protected SPARQL endpoint](Querying-a-password-protected-SPARQL-endpoint.md)
+- [Sparnatural without a SPARQL endpoint (.rete files)](Without-SPARQL-endpoint.md) - Query your RDF data from a simple static file (`.rete` format), with no SPARQL server to install
 
 ### 5. Extending Sparnatural
 

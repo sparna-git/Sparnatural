@@ -4,6 +4,9 @@
 
 const sparnatural = document.querySelector("spar-natural");
 
+// endpoint="...rete": rdf-shacl-commons queries the file in the browser, YASQE cannot send it there
+const isReteFile = /\.rete(\?.*)?$/i.test(sparnatural.getAttribute("endpoint"));
+
 const queryString = window.location.search;
 const urlParams = new URLSearchParams(queryString);
 console.log("urlParams", urlParams);
@@ -98,8 +101,23 @@ sparnatural.addEventListener("queryUpdated", (event) => {
 
 sparnatural.addEventListener("submit", (event) => {
   sparnatural.disablePlayBtn();
-  // trigger the query from YasQE
-  yasqe.query();
+  if (isReteFile) {
+    // yasqe.query() would call the endpoint directly, bypassing the handler,
+    // sparnatural.executeSparql() goes through customization.sparqlHandler (Rete)
+    sparnatural.executeSparql(
+      yasqe.getValue(),
+      (data) => {
+        // data is already SPARQL JSON, YASR shows it like an endpoint response
+        yasr.setResponse(data);
+        sparnatural.enablePlayBtn();
+      },
+      // error already logged by the handler, just give the play button back
+      () => sparnatural.enablePlayBtn(),
+    );
+  } else {
+    // trigger the query from YasQE
+    yasqe.query();
+  }
 });
 
 console.log("init yasr & yasqe...");
