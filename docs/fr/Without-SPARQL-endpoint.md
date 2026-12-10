@@ -29,7 +29,7 @@ Mettez l'URL du fichier `.rete` dans l'attribut `endpoint`, à la place de l'URL
 ```html
 <spar-natural
   src="config.ttl"
-  endpoint="https://example.org/data/mes-donnees.rete"
+  endpoint="METTRE ICI L'URL DE VOTRE FICHIER .rete"
   lang="fr"
 ></spar-natural>
 ```

@@ -27,7 +27,7 @@ Put the URL of the `.rete` file in the `endpoint` attribute, in place of a SPARQ
 ```html
 <spar-natural
   src="config.ttl"
-  endpoint="https://example.org/data/my-dataset.rete"
+  endpoint="PUT THE URL OF YOUR .rete FILE HERE"
   lang="en"
 ></spar-natural>
 ```
